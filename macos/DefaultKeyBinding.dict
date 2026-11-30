@@ -1,0 +1,19 @@
+/* MacPort: Windows-style Home/End/PageUp/PageDown in native macOS text fields.
+   Installed to ~/Library/KeyBindings/DefaultKeyBinding.dict
+   Apps must be restarted to pick it up.
+   ^ = Ctrl, $ = Shift
+   (VS Code, JetBrains and most Electron apps already behave like Windows.) */
+{
+    "\UF729"   = moveToBeginningOfLine:;                           /* Home            */
+    "\UF72B"   = moveToEndOfLine:;                                 /* End             */
+    "$\UF729"  = moveToBeginningOfLineAndModifySelection:;         /* Shift+Home      */
+    "$\UF72B"  = moveToEndOfLineAndModifySelection:;               /* Shift+End       */
+    "^\UF729"  = moveToBeginningOfDocument:;                       /* Ctrl+Home       */
+    "^\UF72B"  = moveToEndOfDocument:;                             /* Ctrl+End        */
+    "^$\UF729" = moveToBeginningOfDocumentAndModifySelection:;     /* Ctrl+Shift+Home */
+    "^$\UF72B" = moveToEndOfDocumentAndModifySelection:;           /* Ctrl+Shift+End  */
+    "\UF72C"   = pageUp:;                                          /* PageUp          */
+    "\UF72D"   = pageDown:;                                        /* PageDown        */
+    "$\UF72C"  = pageUpAndModifySelection:;                        /* Shift+PageUp    */
+    "$\UF72D"  = pageDownAndModifySelection:;                      /* Shift+PageDown  */
+}
