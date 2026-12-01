@@ -2,7 +2,7 @@
 --                           Win+L  lock screen
 --                           Win+I  Settings
 -- (Win+R / Win+S / Win+. / Win+Shift+S / Win+Space are mapped directly by Karabiner.)
-local util = require("macport.util")
+local util = require("windows-feel-for-mac.util")
 local M = {}
 
 local function newFinderWindow(folder)

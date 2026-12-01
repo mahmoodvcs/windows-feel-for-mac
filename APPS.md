@@ -6,7 +6,7 @@
 
 | App | Windows equivalent | Why |
 |---|---|---|
-| **Mos** | Normal mouse wheel | Smooth scrolling and Windows wheel direction for the mouse; the trackpad stays as it is. MacPort's own wheel reversal is off (`reverseMouseWheel = false` in `hammerspoon/macport/config.lua`), because running both makes them cancel out. `brew install --cask mos` |
+| **Mos** | Normal mouse wheel | Smooth scrolling and Windows wheel direction for the mouse; the trackpad stays as it is. The Hammerspoon wheel reversal is off (`reverseMouseWheel = false` in `hammerspoon/windows-feel-for-mac/config.lua`), because running both makes them cancel out. `brew install --cask mos` |
 
 ## Likely to help
 
@@ -22,16 +22,16 @@
 
 | App | Windows equivalent | When | Install |
 |---|---|---|---|
-| **Raycast** | PowerToys Run | A better Win-key launcher than Spotlight: calculator, unit conversion, quick commands. Set its hotkey to Cmd+Space; MacPort's Win key sends Cmd+Space, so the Win key then opens Raycast. | `brew install --cask raycast` |
+| **Raycast** | PowerToys Run | A better Win-key launcher than Spotlight: calculator, unit conversion, quick commands. Set its hotkey to Cmd+Space; the Win key sends Cmd+Space, so the Win key then opens Raycast. | `brew install --cask raycast` |
 | **Shottr** | ShareX / Snipping Tool | Screenshots with annotation and blur. The built-in screenshot tool can't edit. | `brew install --cask shottr` |
 | **IINA** or **VLC** | VLC / MPC | The built-in player is limited. | `brew install --cask iina` or `brew install --cask vlc` |
 | **Stats** | Task Manager's Performance tab | CPU, memory and network in the menu bar. | `brew install --cask stats` |
-| **Windows App** | Remote Desktop | If you connect to Windows machines. MacPort already passes keys through to it. | `brew install --cask windows-app` |
-| **ForkLift** or **Commander One** | Total Commander | Only if you used a two-pane file manager. MacPort already makes Finder behave like Explorer. | `brew install --cask forklift` or `brew install --cask commander-one` |
+| **Windows App** | Remote Desktop | If you connect to Windows machines. Keys are already passed through to it unchanged. | `brew install --cask windows-app` |
+| **ForkLift** or **Commander One** | Total Commander | Only if you used a two-pane file manager. Finder already behaves like Explorer. | `brew install --cask forklift` or `brew install --cask commander-one` |
 
 ## Don't install these
 
-MacPort already does their job, and two tools grabbing the same keys will fight:
+This setup already does their job, and two tools grabbing the same keys will fight:
 
 - Rectangle, Magnet or Moom (window snapping): Hammerspoon does Win+arrows
 - Maccy or Paste (clipboard history): Hammerspoon does Win+V

@@ -1,4 +1,4 @@
-/* MacPort: Windows-style Home/End/PageUp/PageDown in native macOS text fields.
+/* Windows-style Home/End/PageUp/PageDown in native macOS text fields.
    Installed to ~/Library/KeyBindings/DefaultKeyBinding.dict
    Apps must be restarted to pick it up.
    ^ = Ctrl, $ = Shift

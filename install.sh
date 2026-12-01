@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# MacPort installer: makes macOS behave like Windows. Safe to re-run.
+# Windows feel for Mac installer: makes macOS behave like Windows. Safe to re-run.
 #   bash install.sh               everything
 #   bash install.sh --no-apps     don't install apps with Homebrew (you installed them yourself)
 #   bash install.sh --no-defaults skip system settings
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKUP="$HOME/.macport-backup/$(date +%Y%m%d-%H%M%S)"
+BACKUP="$HOME/.windows-feel-for-mac-backup/$(date +%Y%m%d-%H%M%S)"
 INSTALL_APPS=1
 APPLY_DEFAULTS=1
 for arg in "$@"; do
@@ -75,20 +75,28 @@ step "Karabiner-Elements rules"
 KDIR="$HOME/.config/karabiner"
 mkdir -p "$KDIR/assets/complex_modifications"
 backup "$KDIR/karabiner.json"
-cp "$REPO/karabiner/macport-rules.json" "$KDIR/assets/complex_modifications/macport.json"
-osascript -l JavaScript "$REPO/karabiner/merge.js" "$KDIR/karabiner.json" "$REPO/karabiner/macport-rules.json"
+rm -f "$KDIR/assets/complex_modifications/macport.json" # name before the rename
+cp "$REPO/karabiner/rules.json" "$KDIR/assets/complex_modifications/windows-feel-for-mac.json"
+osascript -l JavaScript "$REPO/karabiner/merge.js" "$KDIR/karabiner.json" "$REPO/karabiner/rules.json"
 
 # --------------------------------------------------------------- Hammerspoon
 step "Hammerspoon config"
 HS="$HOME/.hammerspoon"
 mkdir -p "$HS"
-if [ -e "$HS/macport" ] && [ ! -L "$HS/macport" ]; then backup "$HS/macport"; rm -rf "$HS/macport"; fi
-ln -sfn "$REPO/hammerspoon/macport" "$HS/macport"
-echo "   linked $HS/macport -> $REPO/hammerspoon/macport (keep this folder where it is)"
-if ! grep -qs 'require("macport")' "$HS/init.lua"; then
+MOD="windows-feel-for-mac"
+# Remove the config from before the rename, when it was called "macport".
+[ -L "$HS/macport" ] && rm "$HS/macport"
+if grep -qs '^require("macport")$' "$HS/init.lua"; then
   backup "$HS/init.lua"
-  printf '\n-- MacPort (Windows-style behaviour)\nrequire("macport")\n' >> "$HS/init.lua"
-  echo "   added require(\"macport\") to $HS/init.lua"
+  sed -i '' -e '/^-- MacPort (Windows-style behaviour)$/d' -e '/^require("macport")$/d' "$HS/init.lua"
+fi
+if [ -e "$HS/$MOD" ] && [ ! -L "$HS/$MOD" ]; then backup "$HS/$MOD"; rm -rf "$HS/$MOD"; fi
+ln -sfn "$REPO/hammerspoon/$MOD" "$HS/$MOD"
+echo "   linked $HS/$MOD -> $REPO/hammerspoon/$MOD (keep this folder where it is)"
+if ! grep -qs "require(\"$MOD\")" "$HS/init.lua"; then
+  backup "$HS/init.lua"
+  printf '\n-- Windows feel for Mac (Windows-style behaviour)\nrequire("%s")\n' "$MOD" >> "$HS/init.lua"
+  echo "   added require(\"$MOD\") to $HS/init.lua"
 fi
 
 # ------------------------------------------------------------------- start

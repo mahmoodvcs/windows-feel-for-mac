@@ -1,8 +1,12 @@
-// Merges MacPort rules into Karabiner-Elements' config without touching your other rules.
+// Merges our rules into Karabiner-Elements' config without touching your other rules.
+// Our rules are the ones whose description starts with one of PREFIXES
+// ("MacPort:" is the prefix from before the rename).
 // Runs with macOS's built-in JavaScript (no Node/Python needed):
-//   osascript -l JavaScript merge.js <karabiner.json> <macport-rules.json>
+//   osascript -l JavaScript merge.js <karabiner.json> <rules.json>
 //   osascript -l JavaScript merge.js <karabiner.json> --remove
 ObjC.import('Foundation');
+
+const PREFIXES = ['Windows feel:', 'MacPort:'];
 
 function readJSON(path) {
   const text = $.NSString.stringWithContentsOfFileEncodingError($(path), $.NSUTF8StringEncoding, null);
@@ -26,7 +30,7 @@ function run(argv) {
 
   profile.complex_modifications = profile.complex_modifications || {};
   const others = (profile.complex_modifications.rules || [])
-    .filter(r => !String(r.description || '').startsWith('MacPort:'));
+    .filter(r => !PREFIXES.some(p => String(r.description || '').startsWith(p)));
   profile.complex_modifications.rules = ours.rules.concat(others);
 
   if (!remove) {
@@ -39,6 +43,6 @@ function run(argv) {
   if (!ok) throw new Error('Cannot write ' + configPath);
 
   return remove
-    ? 'Karabiner: MacPort rules removed from profile "' + profile.name + '"'
-    : 'Karabiner: ' + ours.rules.length + ' MacPort rules active in profile "' + profile.name + '"';
+    ? 'Karabiner: Windows feel rules removed from profile "' + profile.name + '"'
+    : 'Karabiner: ' + ours.rules.length + ' Windows feel rules active in profile "' + profile.name + '"';
 }

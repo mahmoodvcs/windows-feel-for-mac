@@ -6,7 +6,7 @@ M.WIN = { "ctrl", "alt", "cmd" }               -- Karabiner sends Win+<key> as t
 M.WIN_SHIFT = { "ctrl", "alt", "cmd", "shift" }
 
 local props = hs.eventtap.event.properties
-local MARK = 0x4D50 -- "MP": tags events MacPort posts itself
+local MARK = 0x5746 -- "WF": tags the events we post ourselves
 
 local hotkeys, taps, appListeners = {}, {}, {}
 local paused = false
@@ -56,7 +56,7 @@ function M.isPaused() return paused end
 function M.appActivated(bundleID)
   for _, fn in ipairs(appListeners) do
     local ok, err = pcall(fn, bundleID)
-    if not ok then print("MacPort: " .. tostring(err)) end
+    if not ok then print("Windows feel: " .. tostring(err)) end
   end
 end
 

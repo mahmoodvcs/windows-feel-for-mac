@@ -2,7 +2,7 @@
 --   * mouse wheel scrolls the Windows way, the trackpad stays "natural"
 --   * Ctrl+click = Cmd+click (add to selection) instead of right-click
 --   * Ctrl+scroll = zoom (browsers use Cmd+scroll on the Mac)
-local util = require("macport.util")
+local util = require("windows-feel-for-mac.util")
 local M = {}
 
 local types = hs.eventtap.event.types

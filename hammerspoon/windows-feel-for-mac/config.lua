@@ -1,4 +1,4 @@
--- MacPort settings. Edit, then choose "Reload Config" from the Hammerspoon menu-bar icon.
+-- Settings. Edit, then choose "Reload Config" from the Hammerspoon menu-bar icon.
 return {
   -- Win+1 .. Win+9 open these apps, like pinned taskbar icons. Pressing again cycles
   -- through that app's windows. Use the app's name as shown in /Applications.
@@ -26,7 +26,7 @@ return {
   -- Win+V clipboard history (text only, kept in memory, passwords are skipped).
   clipboardHistorySize = 60,
 
-  -- MacPort switches itself off while these apps are in front, so Windows in a
+  -- Everything switches off while these apps are in front, so Windows in a
   -- VM / remote desktop gets the real keys. Keep in sync with REMOTE in karabiner/generate.py.
   passthroughApps = {
     "com.microsoft.rdc.macos",

@@ -1,4 +1,4 @@
-# MacPort
+# Windows feel for Mac
 
 Makes macOS behave like Windows: keyboard shortcuts, window snapping, Alt+Tab by window, Explorer-style Finder, clipboard history, and the mouse wheel.
 
@@ -8,7 +8,7 @@ It is for people who use Windows most of the time, or who are moving to a Mac an
 
 ## How it works
 
-MacPort is a set of configuration files for three free apps, plus a script that changes some macOS settings:
+This is a set of configuration files for three free apps, plus a script that changes some macOS settings:
 
 | Part | What it does |
 |---|---|
@@ -29,14 +29,14 @@ Most Win-key shortcuts are a two-step relay: Karabiner turns **Win+_key_** into 
 
 ## Install
 
-1. Clone the repository to the Mac. The rest of this README assumes it is in `~/MacPort`:
+1. Clone the repository to the Mac. The rest of this README assumes it is in `~/windows-feel-for-mac`:
    ```bash
-   git clone https://github.com/mahmoodvcs/windows-feel-for-mac.git ~/MacPort
+   git clone https://github.com/mahmoodvcs/windows-feel-for-mac.git ~/windows-feel-for-mac
    ```
    You can also [download it as a ZIP](https://github.com/mahmoodvcs/windows-feel-for-mac/archive/refs/heads/main.zip) and unzip it there. **Keep the folder where it is.** Hammerspoon loads its config from it through a link, so moving or deleting the folder breaks it.
 2. Run the installer:
    ```bash
-   cd ~/MacPort
+   cd ~/windows-feel-for-mac
    bash install.sh
    ```
 3. Grant the permissions the installer lists at the end (see [Permissions](#permissions)).
@@ -59,20 +59,20 @@ Installed with `brew install --cask` if they are not already in `/Applications`:
 | App | Homebrew cask | Starts at login |
 |---|---|---|
 | Karabiner-Elements | `karabiner-elements` | yes (its own background service) |
-| Hammerspoon | `hammerspoon` | yes (MacPort turns this on) |
+| Hammerspoon | `hammerspoon` | yes (the installer turns this on) |
 | AltTab | `alt-tab` | set this in AltTab's settings |
 
 ### Files
 
 | File | Change | Backed up first |
 |---|---|---|
-| `~/.config/karabiner/karabiner.json` | MacPort rules are added to your **selected** Karabiner profile. Your other rules are kept. Old MacPort rules are replaced. | yes |
-| `~/.config/karabiner/assets/complex_modifications/macport.json` | Copy of the rules, so you can re-add them from the Karabiner UI | no (owned by MacPort) |
+| `~/.config/karabiner/karabiner.json` | The rules are added to your **selected** Karabiner profile. Your other rules are kept. Rules from an earlier install are replaced. | yes |
+| `~/.config/karabiner/assets/complex_modifications/windows-feel-for-mac.json` | Copy of the rules, so you can re-add them from the Karabiner UI | no (only used by this setup) |
 | `~/Library/KeyBindings/DefaultKeyBinding.dict` | Home/End key bindings for native text fields | yes, if you had a different one |
-| `~/.hammerspoon/macport` | Link to `hammerspoon/macport` in this folder | yes, if it was a real folder |
-| `~/.hammerspoon/init.lua` | One line added: `require("macport")`. The rest of your config is untouched. | yes |
+| `~/.hammerspoon/windows-feel-for-mac` | Link to `hammerspoon/windows-feel-for-mac` in this folder | yes, if it was a real folder |
+| `~/.hammerspoon/init.lua` | One line added: `require("windows-feel-for-mac")`. The rest of your config is untouched. | yes |
 
-Backups go into a timestamped folder under `~/.macport-backup/`.
+Backups go into a timestamped folder under `~/.windows-feel-for-mac-backup/`.
 
 ### System settings (`macos/defaults.sh`)
 
@@ -183,12 +183,12 @@ Alt+← / → back and forward, Alt+D address bar, F5 / Ctrl+F5 reload, Ctrl+H h
 
 ## Remote Desktop and VMs
 
-MacPort switches off while Windows App (Remote Desktop), Parallels, VMware Fusion, VMware/Omnissa Horizon, UTM, VirtualBox or Citrix is in front, so Windows receives the real keys. It switches back on when you leave the app.
+Everything switches off while Windows App (Remote Desktop), Parallels, VMware Fusion, VMware/Omnissa Horizon, UTM, VirtualBox or Citrix is in front, so Windows receives the real keys. It switches back on when you leave the app.
 
 To add an app, add its bundle ID in two places, then reinstall the rules (see [Changing keys](#changing-keys)):
 
 * `REMOTE` in `karabiner/generate.py` (a regular expression, for example `r"^com\.example\.App$"`)
-* `passthroughApps` in `hammerspoon/macport/config.lua` (the exact ID)
+* `passthroughApps` in `hammerspoon/windows-feel-for-mac/config.lua` (the exact ID)
 
 To find an app's ID, run `osascript -e 'id of app "AppName"'`.
 
@@ -196,7 +196,7 @@ To find an app's ID, run `osascript -e 'id of app "AppName"'`.
 
 ### Hammerspoon settings
 
-Most choices are in [`hammerspoon/macport/config.lua`](hammerspoon/macport/config.lua). After editing it, choose **Reload Config** from the Hammerspoon menu-bar icon. You don't need to re-run the installer.
+Most choices are in [`hammerspoon/windows-feel-for-mac/config.lua`](hammerspoon/windows-feel-for-mac/config.lua). After editing it, choose **Reload Config** from the Hammerspoon menu-bar icon. You don't need to re-run the installer.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -206,11 +206,11 @@ Most choices are in [`hammerspoon/macport/config.lua`](hammerspoon/macport/confi
 | `ctrlClickLikeWindows` | `true` | Ctrl+click adds to a selection and Ctrl+wheel zooms. Set to `false` to keep Ctrl+click as right-click |
 | `altF4QuitsLastWindow` | `true` | Alt+F4 on an app's last window also quits the app |
 | `clipboardHistorySize` | `60` | Number of items Win+V remembers |
-| `passthroughApps` | VMs and remote desktops | Apps where MacPort switches off |
+| `passthroughApps` | VMs and remote desktops | Apps where everything switches off |
 
 ### Changing Hammerspoon behaviour
 
-Each feature is a separate module in `hammerspoon/macport/`: `windows.lua`, `shortcuts.lua`, `finder.lua`, `clipboard.lua` and `mouse.lua`. Edit them, then reload the config. To add a Win+_key_ shortcut:
+Each feature is a separate module in `hammerspoon/windows-feel-for-mac/`: `windows.lua`, `shortcuts.lua`, `finder.lua`, `clipboard.lua` and `mouse.lua`. Edit them, then reload the config. To add a Win+_key_ shortcut:
 
 1. Add the key to the list in the "Windows-key shortcuts" section of `karabiner/generate.py`, so that Win+_key_ is sent on as Ctrl+Opt+Cmd+_key_.
 2. Bind it in a Hammerspoon module, for example in `shortcuts.lua`:
@@ -223,7 +223,7 @@ If a module fails to start, Hammerspoon shows an alert and writes the error to i
 
 ### Changing keys
 
-The Karabiner rules are generated by [`karabiner/generate.py`](karabiner/generate.py). Don't edit `macport-rules.json` by hand, because the next generation overwrites it.
+The Karabiner rules are generated by [`karabiner/generate.py`](karabiner/generate.py). Don't edit `rules.json` by hand, because the next generation overwrites it.
 
 ```bash
 python3 karabiner/generate.py
@@ -241,11 +241,11 @@ The lists at the top of `generate.py` decide where app-specific keys apply. Add 
 
 ### Turning off one rule
 
-Open Karabiner-Elements → **Complex Modifications**. Every MacPort rule is listed separately there, with a name starting with "MacPort:". Remove the ones you don't want. Re-running the installer adds them back, so to remove a rule for good, delete it from `generate.py` instead.
+Open Karabiner-Elements → **Complex Modifications**. Every rule is listed separately there, with a name starting with "Windows feel:". Remove the ones you don't want. Re-running the installer adds them back, so to remove a rule for good, delete it from `generate.py` instead.
 
 ### System settings
 
-Edit or comment out lines in [`macos/defaults.sh`](macos/defaults.sh), then run `bash macos/defaults.sh`. You can also change any of these settings in System Settings afterwards. MacPort only applies them when you run the installer.
+Edit or comment out lines in [`macos/defaults.sh`](macos/defaults.sh), then run `bash macos/defaults.sh`. You can also change any of these settings in System Settings afterwards. They are only applied when you run the installer.
 
 ## Suggested apps
 
@@ -261,27 +261,27 @@ Edit or comment out lines in [`macos/defaults.sh`](macos/defaults.sh), then run 
 | **AppCleaner** | Add/Remove Programs | Removes an app and its leftover files |
 | **Raycast** | PowerToys Run | A better launcher for the Win key: set its hotkey to Cmd+Space |
 
-**Don't install** other window snappers (Rectangle, Magnet, Moom), clipboard managers (Maccy, Paste), wheel reversers (Scroll Reverser, LinearMouse) or another Alt+Tab app. MacPort already does their job, and two tools grabbing the same keys fight each other.
+**Don't install** other window snappers (Rectangle, Magnet, Moom), clipboard managers (Maccy, Paste), wheel reversers (Scroll Reverser, LinearMouse) or another Alt+Tab app. This setup already does their job, and two tools grabbing the same keys fight each other.
 
 ## Uninstall
 
 ```bash
-cd ~/MacPort
+cd ~/windows-feel-for-mac
 bash uninstall.sh
 ```
 
-This removes the MacPort rules from Karabiner (your other rules stay), the `DefaultKeyBinding.dict` (only if it is still MacPort's), the Hammerspoon link and the `require("macport")` line. It leaves the following alone:
+This removes the rules from Karabiner (your other rules stay), the `DefaultKeyBinding.dict` (only if it is still the one this setup installed), the Hammerspoon link and the `require("windows-feel-for-mac")` line. It leaves the following alone:
 
 * **The apps.** Remove them with `brew uninstall --cask karabiner-elements hammerspoon alt-tab`.
 * **System settings.** Change them back in System Settings, or reset one with `defaults delete`, for example `defaults delete com.apple.finder AppleShowAllFiles`, then `killall Finder`. The full list is in `macos/defaults.sh`.
-* **Backups** in `~/.macport-backup/`. Copy a file back from there if you want your previous Karabiner or Hammerspoon config.
+* **Backups** in `~/.windows-feel-for-mac-backup/`. Copy a file back from there if you want your previous Karabiner or Hammerspoon config.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| No keys are remapped | Check that the Karabiner driver extension and Input Monitoring are allowed, then open Karabiner-Elements and check that the MacPort rules are listed under Complex Modifications |
-| Win+arrows, Win+E, Win+V do nothing | Hammerspoon needs Accessibility permission. Then choose Reload Config from its menu-bar icon. "MacPort loaded" should appear |
+| No keys are remapped | Check that the Karabiner driver extension and Input Monitoring are allowed, then open Karabiner-Elements and check that the "Windows feel:" rules are listed under Complex Modifications |
+| Win+arrows, Win+E, Win+V do nothing | Hammerspoon needs Accessibility permission. Then choose Reload Config from its menu-bar icon. "Windows feel loaded" should appear |
 | Ctrl and Cmd seem swapped twice | Reset System Settings → Keyboard → Keyboard Shortcuts → **Modifier Keys** to the defaults |
 | Home/End don't work in an app | Quit and reopen the app; it reads key bindings at launch |
 | Alt+Tab shows apps, not windows | AltTab needs Accessibility and Screen Recording permission. Check its settings as described in [Permissions](#permissions) |
@@ -307,16 +307,16 @@ This removes the MacPort rules from Karabiner (your other rules stay), the `Defa
 
 ```text
 install.sh                    installer (safe to re-run)
-uninstall.sh                  removes MacPort's rules and config
+uninstall.sh                  removes the rules and config
 APPS.md                       suggested apps, and ones to avoid
 macos/
   defaults.sh                 system settings
   DefaultKeyBinding.dict      Home/End in native text fields
 karabiner/
   generate.py                 source of the keyboard rules (edit this)
-  macport-rules.json          generated rules (don't edit)
+  rules.json                  generated rules (don't edit)
   merge.js                    adds or removes the rules in karabiner.json
-hammerspoon/macport/
+hammerspoon/windows-feel-for-mac/
   config.lua                  your settings
   init.lua                    loads the modules, pauses them in VMs
   windows.lua                 snapping, Alt+F4, Win+D/M/Tab, Win+1–9

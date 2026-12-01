@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MacPort: Windows-like macOS system settings. Safe to re-run.
+# Windows-like macOS system settings. Safe to re-run.
 # Some settings only take effect after you log out and back in.
 set -euo pipefail
 

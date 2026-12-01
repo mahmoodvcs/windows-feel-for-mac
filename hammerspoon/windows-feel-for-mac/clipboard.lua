@@ -1,6 +1,6 @@
 -- Win+V: clipboard history (text). Lives in memory only; cleared when Hammerspoon quits.
 -- Items that password managers mark as concealed/transient are never stored.
-local util = require("macport.util")
+local util = require("windows-feel-for-mac.util")
 local M = {}
 
 local SKIP_TYPES = {

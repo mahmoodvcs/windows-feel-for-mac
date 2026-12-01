@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generates karabiner/macport-rules.json, the Karabiner-Elements rules for MacPort.
+Generates karabiner/rules.json, the Karabiner-Elements rules for Windows feel for Mac.
 
 Edit this file, then run `python3 karabiner/generate.py` and re-run install.sh.
 Rule order matters: Karabiner uses the first manipulator that matches a key press.
@@ -30,7 +30,7 @@ TERMINALS = [
     r"^co\.zeit\.hyper$",
 ]
 # Remote desktops and virtual machines: keys go to the guest untouched.
-# Keep in sync with passthroughApps in hammerspoon/macport/config.lua.
+# Keep in sync with passthroughApps in hammerspoon/windows-feel-for-mac/config.lua.
 REMOTE = [
     r"^com\.microsoft\.rdc\.",            # Windows App / Microsoft Remote Desktop
     r"^com\.vmware\.fusion$",
@@ -106,7 +106,7 @@ def m(frm, to=None, conditions=(), **extra):
 
 
 def rule(description, manipulators):
-    return {"description": "MacPort: " + description, "manipulators": manipulators}
+    return {"description": "Windows feel: " + description, "manipulators": manipulators}
 
 
 def shell(cmd):
@@ -231,8 +231,8 @@ rules.append(rule("Finder: Alt+↑ parent folder, Alt+←/→ back/forward, Alt+
     m(src("return_or_enter", ["option"]), k("i", "left_command"), [app_if(FINDER)]),
 ]))
 
-out = {"title": "MacPort: Windows-style keyboard", "rules": rules}
-path = pathlib.Path(__file__).with_name("macport-rules.json")
+out = {"title": "Windows feel for Mac: Windows-style keyboard", "rules": rules}
+path = pathlib.Path(__file__).with_name("rules.json")
 path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
 print(f"wrote {path} ({len(rules)} rules, "
       f"{sum(len(r['manipulators']) for r in rules)} key mappings)")

@@ -1,8 +1,8 @@
 {
-  "title": "MacPort: Windows-style keyboard",
+  "title": "Windows feel for Mac: Windows-style keyboard",
   "rules": [
     {
-      "description": "MacPort: MacBook keyboard: Windows laptop modifier order (Ctrl Fn Win Alt)",
+      "description": "Windows feel: MacBook keyboard: Windows laptop modifier order (Ctrl Fn Win Alt)",
       "manipulators": [
         {
           "type": "basic",
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "description": "MacPort: Win key alone opens Spotlight (Start menu)",
+      "description": "Windows feel: Win key alone opens Spotlight (Start menu)",
       "manipulators": [
         {
           "type": "basic",
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "description": "MacPort: Windows-key shortcuts (Win+E, Win+D, Win+L, Win+arrows, Win+1..9 ...)",
+      "description": "Windows feel: Windows-key shortcuts (Win+E, Win+D, Win+L, Win+arrows, Win+1..9 ...)",
       "manipulators": [
         {
           "type": "basic",
@@ -1357,7 +1357,7 @@
       ]
     },
     {
-      "description": "MacPort: Alt+Shift switches keyboard language",
+      "description": "Windows feel: Alt+Shift switches keyboard language",
       "manipulators": [
         {
           "type": "basic",
@@ -1444,7 +1444,7 @@
       ]
     },
     {
-      "description": "MacPort: System keys (Ctrl+Shift+Esc, Ctrl+Alt+Del, PrtScn, F11)",
+      "description": "Windows feel: System keys (Ctrl+Shift+Esc, Ctrl+Alt+Del, PrtScn, F11)",
       "manipulators": [
         {
           "type": "basic",
@@ -1618,7 +1618,7 @@
       ]
     },
     {
-      "description": "MacPort: Terminals: Ctrl+Shift+C / Ctrl+Shift+V copy and paste",
+      "description": "Windows feel: Terminals: Ctrl+Shift+C / Ctrl+Shift+V copy and paste",
       "manipulators": [
         {
           "type": "basic",
@@ -1695,7 +1695,7 @@
       ]
     },
     {
-      "description": "MacPort: Ctrl+Insert / Shift+Insert copy and paste",
+      "description": "Windows feel: Ctrl+Insert / Shift+Insert copy and paste",
       "manipulators": [
         {
           "type": "basic",
@@ -1768,7 +1768,7 @@
       ]
     },
     {
-      "description": "MacPort: Left Ctrl works like Windows Ctrl (copy, paste, save, undo, tabs ...)",
+      "description": "Windows feel: Left Ctrl works like Windows Ctrl (copy, paste, save, undo, tabs ...)",
       "manipulators": [
         {
           "type": "basic",
@@ -3662,7 +3662,7 @@
       ]
     },
     {
-      "description": "MacPort: Ctrl+arrows jump words, Ctrl+Backspace/Delete delete words",
+      "description": "Windows feel: Ctrl+arrows jump words, Ctrl+Backspace/Delete delete words",
       "manipulators": [
         {
           "type": "basic",
@@ -3809,7 +3809,7 @@
       ]
     },
     {
-      "description": "MacPort: Browsers: Alt+\u2190/\u2192 back/forward, Alt+D address bar, F5 reload, Ctrl+H history",
+      "description": "Windows feel: Browsers: Alt+\u2190/\u2192 back/forward, Alt+D address bar, F5 reload, Ctrl+H history",
       "manipulators": [
         {
           "type": "basic",
@@ -4014,7 +4014,7 @@
       ]
     },
     {
-      "description": "MacPort: Finder: Alt+\u2191 parent folder, Alt+\u2190/\u2192 back/forward, Alt+Enter properties",
+      "description": "Windows feel: Finder: Alt+\u2191 parent folder, Alt+\u2190/\u2192 back/forward, Alt+Enter properties",
       "manipulators": [
         {
           "type": "basic",

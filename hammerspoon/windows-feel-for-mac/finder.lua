@@ -4,7 +4,7 @@
 --   Ctrl+E search        Ctrl+L "Go to folder" (address bar)   Ctrl+D -> Trash
 -- These only apply while the file list has focus, so typing a file name still works.
 -- (Ctrl+<key> arrives here as Cmd+<key> because Karabiner already converted it.)
-local util = require("macport.util")
+local util = require("windows-feel-for-mac.util")
 local M = {}
 
 local FINDER = "com.apple.finder"

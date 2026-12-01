@@ -7,7 +7,7 @@
 --   Win+M        minimise all      Win+Shift+M  restore them
 --   Win+1..9     taskbar apps (cycle that app's windows if already in front)
 --   Alt+F4       close window (quit the app when it was the last window)
-local util = require("macport.util")
+local util = require("windows-feel-for-mac.util")
 local M = {}
 
 local U = {
